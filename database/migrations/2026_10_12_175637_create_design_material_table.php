@@ -13,7 +13,20 @@ return new class extends Migration
     {
         Schema::create('design_material', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('design_id')
+                ->constrained('designs')
+                ->cascadeOnDelete();
+
+            $table->foreignId('material_id')
+                ->constrained('materials')
+                ->cascadeOnDelete();
+
+            $table->decimal('quantity_required', 10, 2)->default(1);
+
             $table->timestamps();
+
+            $table->unique(['design_id', 'material_id']);
         });
     }
 
