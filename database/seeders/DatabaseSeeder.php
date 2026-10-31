@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             MaterialSeeder::class,
             DesignSeeder::class,
             CourierSeeder::class,
+            AutomationRuleSeeder::class,
 
         ]);
     }

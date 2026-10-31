@@ -6,6 +6,7 @@ use App\Http\Controllers\DesignController;
 use App\Http\Controllers\DesignVariantController;
 use App\Http\Controllers\ProductionBatchController;
 use App\Http\Controllers\CourierController;
+use App\Http\Controllers\AutomationRuleController;
 
 
 Route::middleware('auth')->group(function () {
@@ -25,6 +26,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('materials', MaterialController::class);
         Route::resource('couriers', CourierController::class)->except(['show']);
         Route::patch('/couriers/{courier}/toggle-sync', [CourierController::class, 'toggleSync'])->name('couriers.toggle-sync');
+        Route::resource('automation-rules', AutomationRuleController::class)->only(['index', 'create', 'store', 'destroy']);
+        Route::patch('/automation-rules/{automationRule}/toggle', [AutomationRuleController::class, 'toggle'])->name('automation-rules.toggle');
     });
 
 });
