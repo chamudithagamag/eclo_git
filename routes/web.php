@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 
 Route::redirect('/', '/login');
 
@@ -11,7 +12,6 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-    // anith hama route ekama me group eka athule add wenawa
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');    
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
