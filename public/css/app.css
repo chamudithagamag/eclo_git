@@ -1,0 +1,917 @@
+:root {
+  --eclo-primary: #4f46e5;
+  --eclo-primary-dark: #4338ca;
+  --eclo-primary-soft: #eef2ff;
+  --eclo-gold: #b7913f;
+  --eclo-gold-soft: #f6ecd9;
+  --eclo-navy: #0b1f3a;
+  --eclo-navy-light: #12294f;
+  --eclo-bg: #f5f6fa;
+  --eclo-surface: #ffffff;
+  --eclo-border: #eaebf2;
+  --eclo-text: #22262f;
+  --eclo-text-muted: #767e8c;
+  --eclo-radius-lg: 1rem;
+  --eclo-radius-md: .75rem;
+  --eclo-shadow-sm: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .05);
+  --eclo-shadow-md: 0 10px 28px rgba(16, 24, 40, .07), 0 2px 6px rgba(16, 24, 40, .04);
+  --eclo-font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+body {
+  background-color: var(--eclo-bg);
+  color: var(--eclo-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------- Ambient background animation ---------- */
+.eclo-bg-animation {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eclo-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .8;
+  will-change: transform;
+}
+
+.eclo-orb-1 {
+  width: 460px;
+  height: 460px;
+  top: -120px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(79, 70, 229, .5), transparent 70%);
+  animation: eclo-orb-drift-a 26s ease-in-out infinite alternate;
+}
+
+.eclo-orb-2 {
+  width: 400px;
+  height: 400px;
+  top: 6%;
+  right: -60px;
+  background: radial-gradient(circle, rgba(183, 145, 63, .45), transparent 70%);
+  animation: eclo-orb-drift-b 30s ease-in-out infinite alternate;
+}
+
+.eclo-orb-3 {
+  width: 480px;
+  height: 480px;
+  bottom: -100px;
+  left: 30%;
+  background: radial-gradient(circle, rgba(31, 122, 92, .4), transparent 70%);
+  animation: eclo-orb-drift-c 34s ease-in-out infinite alternate;
+}
+
+@keyframes eclo-orb-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(70px, 50px, 0) scale(1.1); }
+}
+
+@keyframes eclo-orb-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-60px, 40px, 0) scale(1.06); }
+}
+
+@keyframes eclo-orb-drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(50px, -60px, 0) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eclo-orb {
+    animation: none;
+  }
+}
+
+/* ---------- Guest / login screen ---------- */
+.eclo-guest-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--eclo-navy) 0%, var(--eclo-primary) 100%);
+}
+
+.eclo-guest-card {
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 45px rgba(11, 31, 58, .35);
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- App shell ---------- */
+.eclo-sidebar {
+  width: 264px;
+  min-height: 100vh;
+  background: linear-gradient(195deg, var(--eclo-navy-light) 0%, var(--eclo-navy) 100%);
+  color: #dbe4f3;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  z-index: 1030;
+  transition: transform .2s ease-in-out;
+}
+
+.eclo-sidebar .eclo-brand {
+  padding: 1.35rem 1.25rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.eclo-sidebar .eclo-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: .65rem;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(183, 145, 63, .35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.eclo-sidebar .eclo-brand-mark img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: .35rem;
+}
+
+.eclo-sidebar .eclo-brand span {
+  font-family: var(--eclo-font-serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: .04em;
+}
+
+.eclo-sidebar .nav-section-title {
+  text-transform: uppercase;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  color: #7c93bd;
+  padding: 1.1rem 1.25rem .35rem;
+}
+
+.eclo-sidebar nav.flex-column {
+  padding-left: .75rem;
+  padding-right: .75rem;
+}
+
+.eclo-sidebar .nav-link {
+  color: #c7d5ec;
+  padding: .55rem .85rem;
+  margin-bottom: .1rem;
+  border-radius: .6rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-size: .89rem;
+  font-weight: 500;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.eclo-sidebar .nav-link i {
+  font-size: 1rem;
+  width: 1.1rem;
+  text-align: center;
+  color: #8ea1c4;
+  transition: color .15s ease;
+}
+
+.eclo-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+}
+
+.eclo-sidebar .nav-link.active {
+  background: linear-gradient(90deg, var(--eclo-primary) 0%, var(--eclo-primary-dark) 100%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, .35);
+  position: relative;
+}
+
+.eclo-sidebar .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -.75rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--eclo-gold);
+  border-radius: 0 3px 3px 0;
+}
+
+.eclo-sidebar .nav-link.active i {
+  color: #fff;
+}
+
+.eclo-main {
+  margin-left: 264px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.eclo-topbar {
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--eclo-border);
+  padding: .85rem 1.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.eclo-topbar h5 {
+  font-family: var(--eclo-font-serif);
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--eclo-navy);
+}
+
+.eclo-topbar .btn-light {
+  background: var(--eclo-surface);
+  border: 1px solid var(--eclo-border);
+  color: var(--eclo-text-muted);
+  border-radius: .6rem;
+}
+
+.eclo-topbar .btn-light:hover {
+  background: #f4f5fa;
+  color: var(--eclo-text);
+}
+
+.eclo-content {
+  padding: 1.5rem 1.75rem 2rem;
+  flex: 1;
+}
+
+.eclo-section-title {
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--eclo-text-muted);
+  margin: 0 0 .7rem .1rem;
+  padding-left: .65rem;
+  border-left: 2px solid var(--eclo-gold);
+}
+
+@media (max-width: 991.98px) {
+  .eclo-sidebar {
+    transform: translateX(-100%);
+  }
+  .eclo-sidebar.show {
+    transform: translateX(0);
+  }
+  .eclo-main {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--eclo-border);
+  border-radius: var(--eclo-radius-lg);
+  box-shadow: var(--eclo-shadow-sm);
+}
+
+.card-header {
+  background: var(--eclo-surface) !important;
+  border-bottom: 1px solid var(--eclo-border);
+  font-weight: 600;
+  font-size: .86rem;
+  letter-spacing: .02em;
+  color: var(--eclo-text);
+  padding: .8rem 1.1rem;
+  border-top-left-radius: var(--eclo-radius-lg) !important;
+  border-top-right-radius: var(--eclo-radius-lg) !important;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+/* ---------- Stat cards ---------- */
+.eclo-stat-card {
+  border: 1px solid var(--eclo-border);
+  border-radius: var(--eclo-radius-md);
+  box-shadow: var(--eclo-shadow-sm);
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.eclo-stat-card:hover {
+  box-shadow: var(--eclo-shadow-md);
+  transform: translateY(-1px);
+}
+
+.eclo-stat-card .card-body {
+  padding: .85rem 1rem;
+}
+
+.eclo-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: .65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.eclo-icon-primary {
+  background: #eef0fb;
+  color: #4338ca;
+}
+
+.eclo-icon-success {
+  background: #e9f5ef;
+  color: #1f7a5c;
+}
+
+.eclo-icon-warning {
+  background: var(--eclo-gold-soft);
+  color: #a17726;
+}
+
+.eclo-icon-danger {
+  background: #fbecef;
+  color: #a83250;
+}
+
+.eclo-stat-label {
+  font-size: .74rem;
+  color: var(--eclo-text-muted);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.eclo-stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+
+/* ---------- Charts ---------- */
+.eclo-chart-wrap {
+  position: relative;
+  height: 230px;
+}
+
+.eclo-chart-wrap canvas {
+  max-height: 100%;
+}
+
+/* ---------- Tables ---------- */
+.table thead th {
+  text-transform: uppercase;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  color: var(--eclo-text-muted);
+  background: #fafafd;
+  border-bottom: 1px solid var(--eclo-border);
+  padding-top: .7rem;
+  padding-bottom: .7rem;
+}
+
+.table td {
+  vertical-align: middle;
+  border-color: var(--eclo-border);
+}
+
+.table > tbody > tr:hover {
+  background-color: #fafbff;
+}
+
+/* ---------- Buttons & badges ---------- */
+.btn {
+  border-radius: .6rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: var(--eclo-primary);
+  border-color: var(--eclo-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--eclo-primary-dark);
+  border-color: var(--eclo-primary-dark);
+}
+
+.badge {
+  font-weight: 600;
+  letter-spacing: .01em;
+  border-radius: .5rem;
+  padding: .4em .65em;
+}
+
+.badge.bg-warning {
+  background-color: var(--eclo-gold-soft) !important;
+  color: #8a642a !important;
+}
+
+.badge.bg-danger {
+  background-color: #fbecef !important;
+  color: #a83250 !important;
+}
+
+.badge.bg-success {
+  background-color: #e9f5ef !important;
+  color: #1f7a5c !important;
+}
+
+.badge.bg-info {
+  background-color: #eaf3fb !important;
+  color: #2f6690 !important;
+}
+
+.badge.bg-secondary {
+  background-color: #eef0f4 !important;
+  color: #565e6c !important;
+}
+
+.badge.bg-primary {
+  background-color: var(--eclo-primary-soft) !important;
+  color: var(--eclo-primary-dark) !important;
+}
+
+/* ---------- Dashboard: quick bar ---------- */
+.eclo-quickbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--eclo-surface);
+  border: 1px solid var(--eclo-border);
+  border-radius: var(--eclo-radius-lg);
+  box-shadow: var(--eclo-shadow-sm);
+  padding: .7rem .9rem;
+}
+
+.eclo-quickbar-search {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 1 1 260px;
+  max-width: 420px;
+  background: var(--eclo-bg);
+  border: 1px solid var(--eclo-border);
+  border-radius: .65rem;
+  padding: .5rem .85rem;
+  color: var(--eclo-text-muted);
+}
+
+.eclo-quickbar-search input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: .86rem;
+  width: 100%;
+  color: var(--eclo-text);
+}
+
+.eclo-quickbar-actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.eclo-btn-solid {
+  background: var(--eclo-primary);
+  border-color: var(--eclo-primary);
+  color: #fff;
+}
+
+.eclo-btn-solid:hover {
+  background: var(--eclo-primary-dark);
+  border-color: var(--eclo-primary-dark);
+  color: #fff;
+}
+
+.eclo-btn-outline {
+  background: var(--eclo-surface);
+  border: 1px solid var(--eclo-border);
+  color: var(--eclo-text);
+}
+
+.eclo-btn-outline:hover {
+  background: var(--eclo-bg);
+}
+
+/* ---------- Dashboard: catalog filter pills ---------- */
+.eclo-pill-tabs {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.eclo-pill {
+  border: 1px solid var(--eclo-border);
+  background: var(--eclo-surface);
+  color: var(--eclo-text-muted);
+  font-size: .78rem;
+  font-weight: 600;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.eclo-pill:hover {
+  border-color: var(--eclo-primary);
+  color: var(--eclo-primary);
+}
+
+.eclo-pill.active {
+  background: var(--eclo-navy);
+  border-color: var(--eclo-navy);
+  color: #fff;
+}
+
+/* ---------- Dashboard: catalog grid ---------- */
+.eclo-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .9rem;
+}
+
+.eclo-catalog-card {
+  display: block;
+  border: 1px solid var(--eclo-border);
+  border-radius: var(--eclo-radius-md);
+  padding: .7rem;
+  color: var(--eclo-text);
+  transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+}
+
+.eclo-catalog-card:hover {
+  box-shadow: var(--eclo-shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--eclo-primary);
+  color: var(--eclo-text);
+}
+
+.eclo-catalog-thumb {
+  position: relative;
+  height: 92px;
+  border-radius: .6rem;
+  background: var(--eclo-primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: var(--eclo-primary);
+  overflow: hidden;
+  margin-bottom: .55rem;
+}
+
+.eclo-catalog-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eclo-catalog-stock-badge {
+  position: absolute;
+  top: .35rem;
+  right: .35rem;
+  font-size: .64rem;
+  font-weight: 700;
+  padding: .15rem .45rem;
+  border-radius: 999px;
+  background: #e9f5ef;
+  color: #1f7a5c;
+}
+
+.eclo-catalog-stock-badge.low-stock {
+  background: var(--eclo-gold-soft);
+  color: #8a642a;
+}
+
+.eclo-catalog-stock-badge.out-of-stock {
+  background: #fbecef;
+  color: #a83250;
+}
+
+.eclo-catalog-name {
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: .2rem;
+}
+
+.eclo-catalog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .72rem;
+  color: var(--eclo-text-muted);
+}
+
+.eclo-catalog-price {
+  font-weight: 700;
+  color: var(--eclo-text);
+}
+
+/* ---------- Dashboard: production pipeline ---------- */
+.eclo-pipeline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1.1rem;
+  color: var(--eclo-text);
+  border-bottom: 1px solid var(--eclo-border);
+  font-size: .86rem;
+  font-weight: 500;
+  transition: background-color .15s ease;
+}
+
+.eclo-pipeline-row:last-child {
+  border-bottom: 0;
+}
+
+.eclo-pipeline-row:hover {
+  background: #fafbff;
+  color: var(--eclo-text);
+}
+
+.eclo-pipeline-label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.eclo-pipeline-label i {
+  color: var(--eclo-text-muted);
+}
+
+/* ---------- Dashboard: recent orders ---------- */
+.eclo-order-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem 1.1rem;
+  border-bottom: 1px solid var(--eclo-border);
+  color: var(--eclo-text);
+  font-size: .84rem;
+  transition: background-color .15s ease;
+}
+
+.eclo-order-row:last-child {
+  border-bottom: 0;
+}
+
+.eclo-order-row:hover {
+  background: #fafbff;
+  color: var(--eclo-text);
+}
+
+.eclo-avatar-circle {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--eclo-primary-soft);
+  color: var(--eclo-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .8rem;
+}
+
+.eclo-order-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eclo-order-customer {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eclo-order-no {
+  font-size: .72rem;
+}
+
+.eclo-order-items {
+  font-size: .76rem;
+  flex-shrink: 0;
+}
+
+.eclo-order-total {
+  font-weight: 700;
+  flex-shrink: 0;
+  min-width: 64px;
+  text-align: right;
+}
+
+/* ---------- Dashboard: stock alerts ---------- */
+.eclo-alert-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.eclo-alert-item {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .65rem 1.1rem;
+  border-bottom: 1px solid var(--eclo-border);
+}
+
+.eclo-alert-item:last-child {
+  border-bottom: 0;
+}
+
+.eclo-alert-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: .6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+}
+
+.eclo-alert-icon.warning {
+  background: var(--eclo-gold-soft);
+  color: #a17726;
+}
+
+.eclo-alert-icon.danger {
+  background: #fbecef;
+  color: #a83250;
+}
+
+.eclo-alert-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eclo-alert-title {
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eclo-alert-sub {
+  font-size: .72rem;
+  color: var(--eclo-text-muted);
+}
+
+/* ---------- Dashboard: today's snapshot ---------- */
+.eclo-snapshot-card {
+  background: linear-gradient(195deg, var(--eclo-navy-light) 0%, var(--eclo-navy) 100%);
+  border-radius: var(--eclo-radius-lg);
+  box-shadow: var(--eclo-shadow-md);
+  padding: 1.1rem 1.25rem 1.25rem;
+  color: #dbe4f3;
+}
+
+.eclo-snapshot-title {
+  font-family: var(--eclo-font-serif);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #fff;
+  margin-bottom: .75rem;
+}
+
+.eclo-snapshot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .82rem;
+  padding: .4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.eclo-snapshot-total {
+  border-bottom: 0;
+  padding-top: .6rem;
+  font-weight: 700;
+  color: #fff;
+  font-size: .88rem;
+}
+
+.eclo-snapshot-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 1rem;
+  background: var(--eclo-gold);
+  color: #2b210c;
+  font-weight: 700;
+  font-size: .86rem;
+  padding: .65rem 1rem;
+  border-radius: .65rem;
+  transition: filter .15s ease;
+}
+
+.eclo-snapshot-cta:hover {
+  filter: brightness(1.06);
+  color: #2b210c;
+}
+
+/* ---------- Settings previews ---------- */
+.eclo-settings-preview {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--eclo-radius-md);
+  border: 1px solid var(--eclo-border);
+  background: var(--eclo-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eclo-settings-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eclo-settings-preview-wide {
+  width: 100%;
+  height: 140px;
+}
+
+.eclo-settings-preview-wide img {
+  object-fit: contain;
+}
+
+.eclo-settings-preview-empty {
+  color: var(--eclo-text-muted);
+  font-size: .82rem;
+}
+
+/* ---------- Dashboard banner ---------- */
+.eclo-dashboard-banner {
+  position: relative;
+  border-radius: var(--eclo-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--eclo-shadow-md);
+  margin-bottom: 1.5rem;
+  height: 180px;
+  width: 100%;
+  background: var(--eclo-bg);
+}
+
+.eclo-dashboard-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media print {
+  .eclo-sidebar,
+  .eclo-topbar,
+  .d-print-none {
+    display: none !important;
+  }
+
+  .eclo-main {
+    margin-left: 0 !important;
+  }
+}
